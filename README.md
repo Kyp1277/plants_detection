@@ -16,10 +16,11 @@ Backend API yang digunakan:
 https://kypli-plant-disease-api.hf.space
 ```
 
-## Deploy GitHub Pages
+## Deploy Vercel
 
-Aktifkan GitHub Pages pada **Settings > Pages**, pilih **Deploy from a branch**,
-lalu gunakan branch `main` dan folder `/ (root)`.
+Import repository `Kyp1277/plants_detection` pada Vercel. Pilih preset
+**Other**, kosongkan Build Command, dan gunakan `.` sebagai Output Directory.
+Setiap push ke branch `main` akan otomatis memicu deployment baru.
 
 ## Teknologi
 
