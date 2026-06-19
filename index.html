@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Aplikasi klasifikasi penyakit tanaman berbasis MobileNetV2."
+    />
+    <title>LeafScope | Deteksi Penyakit Tanaman</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="LeafScope">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="sprout"></i></span>
+        <span>
+          <strong>LeafScope</strong>
+          <small>Plant health classifier</small>
+        </span>
+      </a>
+
+      <div class="service-status" id="serviceStatus" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Memeriksa layanan</span>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="page-heading" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">ANALISIS CITRA DAUN</p>
+          <h1 id="pageTitle">Periksa kondisi tanaman</h1>
+        </div>
+        <p class="model-note">
+          <i data-lucide="cpu"></i>
+          MobileNetV2 · 38 kelas
+        </p>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-panel">
+          <div class="image-stage" id="imageStage">
+            <img
+              id="stageImage"
+              src="assets/leaf-diagnosis-workbench.png"
+              alt="Kumpulan daun tanaman untuk pemeriksaan penyakit"
+            />
+            <div class="image-shade"></div>
+            <div class="image-label" id="imageLabel">
+              <i data-lucide="scan-line"></i>
+              <span>Area pemeriksaan</span>
+            </div>
+          </div>
+
+          <div
+            class="dropzone"
+            id="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Pilih atau jatuhkan gambar daun"
+          >
+            <input
+              id="fileInput"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              capture="environment"
+              hidden
+            />
+            <span class="drop-icon"><i data-lucide="image-up"></i></span>
+            <div class="drop-copy">
+              <strong id="dropTitle">Pilih gambar daun</strong>
+              <span id="dropHint">JPEG, PNG, atau WebP · maksimal 10 MB</span>
+            </div>
+            <button class="icon-button" id="browseButton" type="button" title="Pilih gambar">
+              <i data-lucide="folder-open"></i>
+            </button>
+          </div>
+        </div>
+
+        <section class="result-panel" id="resultPanel" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <p class="section-kicker">HASIL ANALISIS</p>
+              <h2 id="resultHeading">Menunggu gambar</h2>
+            </div>
+            <button
+              class="icon-button reset-button"
+              id="resetButton"
+              type="button"
+              title="Mulai ulang"
+              hidden
+            >
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+
+          <div class="state-view idle-view" id="idleView">
+            <div class="idle-visual" aria-hidden="true">
+              <i data-lucide="leaf"></i>
+              <span class="scan-beam"></span>
+            </div>
+            <p>Hasil klasifikasi akan muncul setelah gambar dipilih.</p>
+          </div>
+
+          <div class="state-view loading-view" id="loadingView" hidden>
+            <div class="loader" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <p>Menganalisis pola dan warna daun...</p>
+          </div>
+
+          <div class="state-view error-view" id="errorView" hidden>
+            <span class="error-icon"><i data-lucide="triangle-alert"></i></span>
+            <h3>Analisis belum berhasil</h3>
+            <p id="errorMessage">Layanan tidak dapat dihubungi.</p>
+            <button class="secondary-button" id="retryButton" type="button">
+              <i data-lucide="refresh-cw"></i>
+              Coba lagi
+            </button>
+          </div>
+
+          <div class="success-view" id="successView" hidden>
+            <div class="diagnosis-summary">
+              <div class="confidence-ring" id="confidenceRing">
+                <div>
+                  <strong id="confidenceValue">0%</strong>
+                  <span>keyakinan</span>
+                </div>
+              </div>
+
+              <div class="diagnosis-copy">
+                <span class="health-badge" id="healthBadge">Terdeteksi</span>
+                <p class="plant-name" id="plantName">Tanaman</p>
+                <h3 id="diseaseName">Nama kondisi</h3>
+              </div>
+            </div>
+
+            <div class="rankings">
+              <div class="rankings-heading">
+                <h3>Kemungkinan teratas</h3>
+                <span>Top 3</span>
+              </div>
+              <ol id="predictionList"></ol>
+            </div>
+
+            <div class="advisory">
+              <i data-lucide="info"></i>
+              <p>Gunakan hasil sebagai skrining awal, bukan pengganti pemeriksaan ahli tanaman.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>LeafScope</span>
+      <span>Model CNN Transfer Learning · MobileNetV2</span>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
